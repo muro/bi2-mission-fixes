@@ -2,6 +2,8 @@
 
 This package fixes campaign animations, reinforcements, and English and German mission and unit texts.
 
+[Download the latest package (ZIP)](https://github.com/muro/bi2-mission-fixes/archive/refs/heads/main.zip) — always reflects the latest commits on `main`.
+
 ## KAIMAWA animation
 
 The original ASCR062 animation was too large to fit in the game's available RAM, so the window closed instead of displaying it. The two `ANI` files install a smaller animation that keeps the character aligned with the camera movement. They also remove a cursor-sound cue that restarted the typing sound after the text had finished appearing.
@@ -43,10 +45,11 @@ The ASCR053 sound correction in `ANI/ASCR000.LIB` is shared by both languages.
 
 ## Installation
 
-1. Close Battle Isle 2.
-2. Find the installed game's `ISLE2` directory — it contains `BATTLE2.EXE`.
-3. Back up `ISLE2/ANI/ASCR000.LIB`, `ISLE2/ANI/ABCK000.LIB`, `ISLE2/MIS/MISS021.DAT`, `ISLE2/ENG/` and `ISLE2/GER/` (if using the German version).
-4. Copy this package's `ANI`, `MIS`, `ENG` (and `GER` if using the German version) directories into `ISLE2`, merging the directories and replacing those files.
+1. [Download and unpack the latest ZIP](https://github.com/muro/bi2-mission-fixes/archive/refs/heads/main.zip).
+2. Close Battle Isle 2.
+3. Find the installed game's `ISLE2` directory — it contains `BATTLE2.EXE`.
+4. Back up `ISLE2/ANI/ASCR000.LIB`, `ISLE2/ANI/ABCK000.LIB`, `ISLE2/MIS/MISS021.DAT`, `ISLE2/ENG/` and `ISLE2/GER/` (if using the German version).
+5. Copy the unpacked `ANI`, `MIS`, `ENG` (and `GER` if using the German version) directories into `ISLE2`, merging the directories and replacing those files.
 
 To install only one fix, copy only its files. Do not copy them to `SCENERY`: that folder has its own campaign and files with the same names. The patches belong in the installed game directory, not the CD image.
 
