@@ -232,7 +232,7 @@
       display: grid;
       grid-template-columns: max-content 1fr;
       gap: 0.4rem 1rem;
-      margin: 0.75rem 0 0;
+      margin: 1rem 0 0;
       font-size: 0.92rem;
     }
 
@@ -259,16 +259,17 @@
     <p>
       When started with the <code>GM</code> option, Battle Isle 2 plays the 190-byte
       <code>INI-GM.XMI</code> setup stream and then waits 1,000 timer ticks (about 14 seconds)
-      on <code>INIT GENERAL MIDI...</code>. This patch changes 2 bytes in the GOG
-      <code>BATTLE2.EXE</code> so it waits 10 ticks (about 0.14 seconds) instead, while keeping
-      General MIDI pitch-bend setup intact.
+      on <code>INIT GENERAL MIDI...</code>. This patch changes 2 bytes in GOG
+      <code>ISLE2/BATTLE2.EXE</code> or GOG <code>SCENERY/BATTLE2.EXE</code> so it waits
+      10 ticks (about 0.14 seconds) instead, while keeping General MIDI pitch-bend setup intact.
     </p>
     <p class="muted">
-      Everything runs locally in your browser. Your file is never uploaded. Back up
-      <code>ISLE2/BATTLE2.EXE</code> before replacing it.
+      Everything runs locally in your browser. Your file is never uploaded. Back up your
+      <code>BATTLE2.EXE</code> before replacing it.
     </p>
 
     <h2>1. Select your GOG BATTLE2.EXE</h2>
+    <p>Supports both <code>ISLE2/BATTLE2.EXE</code> and <code>SCENERY/BATTLE2.EXE</code> (detected automatically).</p>
     <div id="drop-zone" class="drop-zone">
       <label for="exe-input" class="file-label">Choose <code>BATTLE2.EXE</code> or drop it here</label>
       <input type="file" id="exe-input" accept=".exe,.EXE">
@@ -286,8 +287,8 @@
     <details>
       <summary>Technical details and manual hex edit</summary>
       <dl>
-        <dt>Target file</dt>
-        <dd>GOG <code>BATTLE2.EXE</code> (with copy-protection fix), <code>503008</code> bytes</dd>
+        <dt>Target</dt>
+        <dd><code>GOG ISLE2/BATTLE2.EXE</code>, <code>503008</code> bytes</dd>
         <dt>Offset</dt>
         <dd><code>0x7a192..0x7a193</code> (inside <code>59 59 b8 e8 03 50 9a 34 00 98 05 59</code> at <code>0x7a18f</code>)</dd>
         <dt>Byte change</dt>
@@ -297,16 +298,44 @@
         <dt>Patched SHA-256</dt>
         <dd><code>0a042f6ebe51dc8e5eb8db8927f86bb709c25282f704dd7bc0f48258a248a160</code> (CRC32 <code>e551cd96</code>)</dd>
       </dl>
+      <dl>
+        <dt>Target</dt>
+        <dd><code>GOG SCENERY/BATTLE2.EXE</code>, <code>568000</code> bytes</dd>
+        <dt>Offset</dt>
+        <dd><code>0x89da7..0x89da8</code> (inside <code>59 59 b8 e8 03 50 9a 34 00 40 06 59</code> at <code>0x89da4</code>)</dd>
+        <dt>Byte change</dt>
+        <dd><code>e8 03</code> (1,000 ticks) &rarr; <code>0a 00</code> (10 ticks)</dd>
+        <dt>Input SHA-256</dt>
+        <dd><code>534215cfaaf13f93e8cedc043be6dd94d1b3de95634e85b616f8de5f06733027</code> (CRC32 <code>e43c85e0</code>)</dd>
+        <dt>Patched SHA-256</dt>
+        <dd><code>1453a4b7ae70c8ee4a0acea0c09cb33a231623f4c2ecf605242c0d0c648e7681</code> (CRC32 <code>84d57b6c</code>)</dd>
+      </dl>
     </details>
   </main>
 
   <script>
-    const EXPECTED_SIZE = 503008;
-    const PATCH_OFFSET = 0x7a192;
-    const GOG_INPUT_SHA256 = "b0b981e6a5f03541f5c74a01903d64204a7f53b62dd89e6b6edc84b6e5a0d66d";
-    const GOG_INPUT_CRC32 = "91acb92b";
-    const GOG_PATCHED_SHA256 = "0a042f6ebe51dc8e5eb8db8927f86bb709c25282f704dd7bc0f48258a248a160";
-    const GOG_PATCHED_CRC32 = "e551cd96";
+    const TARGETS = [
+      {
+        id: "isle2",
+        label: "GOG ISLE2/BATTLE2.EXE",
+        size: 503008,
+        offset: 0x7a192,
+        inputSha256: "b0b981e6a5f03541f5c74a01903d64204a7f53b62dd89e6b6edc84b6e5a0d66d",
+        inputCrc32: "91acb92b",
+        patchedSha256: "0a042f6ebe51dc8e5eb8db8927f86bb709c25282f704dd7bc0f48258a248a160",
+        patchedCrc32: "e551cd96"
+      },
+      {
+        id: "scenery",
+        label: "GOG SCENERY/BATTLE2.EXE",
+        size: 568000,
+        offset: 0x89da7,
+        inputSha256: "534215cfaaf13f93e8cedc043be6dd94d1b3de95634e85b616f8de5f06733027",
+        inputCrc32: "e43c85e0",
+        patchedSha256: "1453a4b7ae70c8ee4a0acea0c09cb33a231623f4c2ecf605242c0d0c648e7681",
+        patchedCrc32: "84d57b6c"
+      }
+    ];
     const CD_UNPATCHED_SHA256 = "5048b240af9f23bf33d2c9f9ac67c1f0904d87c756803331fd7dec73a1d584dc";
 
     const SHA256_K = new Uint32Array([
@@ -413,47 +442,52 @@
       const sha256 = sha256Hex(bytes);
       const crc32 = crc32Hex(bytes);
 
-      if (sha256 === GOG_PATCHED_SHA256 && crc32 === GOG_PATCHED_CRC32) {
-        return {
-          status: "already_patched",
-          message: "Already patched: this BATTLE2.EXE already uses the 10-tick General MIDI wait.",
-          sha256,
-          crc32
-        };
+      for (const target of TARGETS) {
+        if (sha256 === target.patchedSha256 && crc32 === target.patchedCrc32) {
+          return {
+            status: "already_patched",
+            targetId: target.id,
+            message: `Already patched: this ${target.label} already uses the 10-tick General MIDI wait.`,
+            sha256,
+            crc32
+          };
+        }
       }
 
       if (sha256 === CD_UNPATCHED_SHA256) {
         return {
           status: "cd_unpatched",
-          message: "Error: Unpatched CD version detected. This patch only supports the GOG BATTLE2.EXE (with the copy-protection fix).",
+          message: "Error: Unpatched CD version detected. This patch only supports GOG ISLE2/BATTLE2.EXE or GOG SCENERY/BATTLE2.EXE.",
           sha256,
           crc32
         };
       }
 
-      if (
-        bytes.length !== EXPECTED_SIZE ||
-        sha256 !== GOG_INPUT_SHA256 ||
-        crc32 !== GOG_INPUT_CRC32 ||
-        bytes[PATCH_OFFSET - 1] !== 0xb8 ||
-        bytes[PATCH_OFFSET] !== 0xe8 ||
-        bytes[PATCH_OFFSET + 1] !== 0x03
-      ) {
+      const target = TARGETS.find((candidate) => (
+        bytes.length === candidate.size &&
+        sha256 === candidate.inputSha256 &&
+        crc32 === candidate.inputCrc32 &&
+        bytes[candidate.offset - 1] === 0xb8 &&
+        bytes[candidate.offset] === 0xe8 &&
+        bytes[candidate.offset + 1] === 0x03
+      ));
+
+      if (!target) {
         return {
           status: "unsupported",
-          message: `Error: File does not match the GOG BATTLE2.EXE (${bytes.length} bytes, SHA-256 ${sha256}).`,
+          message: `Error: File does not match GOG ISLE2/BATTLE2.EXE or GOG SCENERY/BATTLE2.EXE (${bytes.length} bytes, SHA-256 ${sha256}).`,
           sha256,
           crc32
         };
       }
 
       const patched = new Uint8Array(bytes);
-      patched[PATCH_OFFSET] = 0x0a;
-      patched[PATCH_OFFSET + 1] = 0x00;
+      patched[target.offset] = 0x0a;
+      patched[target.offset + 1] = 0x00;
 
       const patchedSha256 = sha256Hex(patched);
       const patchedCrc32 = crc32Hex(patched);
-      if (patchedSha256 !== GOG_PATCHED_SHA256 || patchedCrc32 !== GOG_PATCHED_CRC32) {
+      if (patchedSha256 !== target.patchedSha256 || patchedCrc32 !== target.patchedCrc32) {
         return {
           status: "unsupported",
           message: `Error: Output verification failed (SHA-256 ${patchedSha256}).`,
@@ -462,9 +496,11 @@
         };
       }
 
+      const offHex = `0x${target.offset.toString(16)}..0x${(target.offset + 1).toString(16)}`;
       return {
         status: "ok",
-        message: `Ready: verified GOG BATTLE2.EXE (${bytes.length} bytes) and patched 0x7a192..0x7a193 to 0a 00 (SHA-256 ${patchedSha256}).`,
+        targetId: target.id,
+        message: `Ready: verified ${target.label} (${bytes.length} bytes) and patched ${offHex} to 0a 00 (SHA-256 ${patchedSha256}).`,
         patched,
         sha256: patchedSha256,
         crc32: patchedCrc32

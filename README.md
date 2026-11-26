@@ -51,10 +51,12 @@ The FITORGE typing-sound fix (`ASCR053` in `ANI/ASCR000.LIB`) applies to both la
 
 Starting Battle Isle 2 with the `GM` parameter plays `INI-GM.XMI` (a short setup file with no notes) and then waits 1,000 timer ticks (about 14 seconds) on `INIT GENERAL MIDI...`, even though the setup finishes in under 10 milliseconds.
 
-The patch in `patches/` edits 2 bytes in the GOG `BATTLE2.EXE` (SHA-256 `b0b981e6a5f03541f5c74a01903d64204a7f53b62dd89e6b6edc84b6e5a0d66d`, with the antipiracy fix) so it waits 10 ticks (about 0.14 seconds) instead. General MIDI pitch-bend setup still runs as normal. The `patches/` folder is excluded from the main ZIP so you can keep extracting that ZIP straight into `ISLE2`.
+The patch in `patches/` edits 2 bytes in GOG `ISLE2/BATTLE2.EXE` (SHA-256 `b0b981e6a5f03541f5c74a01903d64204a7f53b62dd89e6b6edc84b6e5a0d66d`, with the antipiracy fix) or GOG `SCENERY/BATTLE2.EXE` (SHA-256 `534215cfaaf13f93e8cedc043be6dd94d1b3de95634e85b616f8de5f06733027`) so it waits 10 ticks (about 0.14 seconds) instead. General MIDI pitch-bend setup still runs as normal. The `patches/` folder is excluded from the main ZIP so you can keep extracting that ZIP straight into `ISLE2`.
 
-Back up `ISLE2/BATTLE2.EXE` first, then apply the patch with one of these options:
+Back up your `BATTLE2.EXE` first, then apply the patch with one of these options:
 
-1. **Browser patcher:** open [the browser patcher](https://aidistillery.dev/bi2/patch/) (or download `patches/fast_gm_init.html` and open it locally), drop `BATTLE2.EXE` onto the page, and save the patched file.
-2. **BPS patch:** download [`patches/fast_gm_init.bps`](https://raw.githubusercontent.com/muro/bi2-mission-fixes/main/patches/fast_gm_init.bps) and apply it to `BATTLE2.EXE` using [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/), Flips (Windows/Linux), or MultiPatch (macOS).
-3. **Manual hex edit:** check that bytes `0x7A18F..0x7A19A` are `59 59 B8 E8 03 50 9A 34 00 98 05 59`, and change `E8 03` at `0x7A192` to `0A 00`.
+1. **Browser patcher:** open [the browser patcher](https://aidistillery.dev/bi2/patch/) (or download `patches/fast_gm_init.html` and open it locally), drop either `ISLE2/BATTLE2.EXE` or `SCENERY/BATTLE2.EXE` onto the page, and save the patched file.
+2. **BPS patch:** download [`patches/fast_gm_init.bps`](https://raw.githubusercontent.com/muro/bi2-mission-fixes/main/patches/fast_gm_init.bps) (for `ISLE2`) or [`patches/fast_gm_init_scenery.bps`](https://raw.githubusercontent.com/muro/bi2-mission-fixes/main/patches/fast_gm_init_scenery.bps) (for `SCENERY`) and apply it with [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/), Flips (Windows/Linux), or MultiPatch (macOS).
+3. **Manual hex edit:**
+   - **GOG `ISLE2/BATTLE2.EXE`:** check that bytes `0x7A18F..0x7A19A` are `59 59 B8 E8 03 50 9A 34 00 98 05 59`, and change `E8 03` at `0x7A192` to `0A 00`.
+   - **GOG `SCENERY/BATTLE2.EXE`:** check that bytes `0x89DA4..0x89DAF` are `59 59 B8 E8 03 50 9A 34 00 40 06 59`, and change `E8 03` at `0x89DA7` to `0A 00`.
