@@ -1,6 +1,6 @@
 # Battle Isle 2 mission fixes
 
-This package fixes campaign animations, reinforcements and selected English mission texts.
+This package fixes campaign animations, reinforcements, and English and German mission and unit texts.
 
 ## KAIMAWA animation
 
@@ -15,25 +15,38 @@ The original mission contains a bug where Titan-Net reinforcements are announced
 ![KAIMAWA ASCR062 animation frame](https://raw.githubusercontent.com/muro/bi2-mission-fixes/main/uluarge_announce.png)
 
 
-## English mission text fixes
+## English mission and unit text fixes
 
-The `ENG` directory contains these English-only corrections:
+The `ENG` directory contains these corrections:
 
 - JOGRWAI (`MISS001`, report 018): remove RANGER from the required kills. Capturing Pank and destroying the enemy DEMON units can satisfy the mission without destroying all RANGERs.
-- GEGIDOS (`MISS002`, report 019): identify the units expected in the depots as armored trains.
-- FITORGE (`MISS008`, report 052): add Titan-Net’s HQ as the third capture objective and correct “will bombardment” to “will bombard”.
-- WABODAE (`MISS003`, report 031): correct “Bay of Maxis” to “Bay of Meltix”.
-- GEEUSAT (`MISS012`): restore the existing English mission title and place names, which were shipped in `MISS011.TXT`. Report 095 now says “We are now preparing to attack Titan-Net's headquarters directly”, following the German version.
-- WABIKDO (`MISS011`): replace place names 2–25 with names matching its facilities. Report 071 now places the naval base “in the north-west of your sector of operations”. Its mission title and description remain pending a separate translation decision.
+- GEGIDOS (`MISS002`, report 019): identify the centre of Skom as the headquarters of Titan-Net's 32nd Army and the units expected in the depots as armored trains.
+- WABODAE (`MISS003`, reports 024 and 031): match German report 024 ("We know the way to your home, Walter Haris") and correct "Bay of Maxis" to "Bay of Meltix" in report 031.
+- GEHAUWA (`MISS005`, report 039): correct the sender from "Intelligence Section, Hallwa:" to "Defence Council, Hallwa:".
+- OLARIBU (`MISS007`): correct facility 21 in `MISS007.TXT` from `ROCKETLAUNCHER-W.` to `ROCKET TANK-W.` (the factory builds STING rocket tanks).
+- FITORGE (`MISS008`, report 052 and `MISS008.TXT`): add Titan-Net’s HQ as the third capture objective, correct “will bombardment” to “will bombard”, and update facility 22 in `MISS008.TXT` from `TITAN-NET'S NORTHERN HQ` to `NE TITAN-NET HQ`.
+- WABIKDO (`MISS011`): translate the mission description (`5 ARMIES MEET IN BATTLE.`), mission title (`THE KAI PENINSULA`), and facility names 2–25 in `MISS011.TXT`, removing the 10 unused trailing entries from mission 12. Report 071 places the naval base “in the north-west of your sector of operations”.
+- GEEUSAT (`MISS012`): restore the English mission title and place names that were shipped in `MISS011.TXT`. Report 095 says “We are now preparing to attack Titan-Net's headquarters directly”, following the German version.
+- KACOMKA (`MISS016`): correct facility 26 in `MISS016.TXT` from `HALMAX SHIPYARDS` to `HALMAX WORKS` (the facility is a ground vehicle factory).
+- Chapter and story texts (`ATXT201`, `ATXT202`, `ATXT207`, `ATXT236`, `ATXT240`, `ATXT254`, `ATXT255`): align Chapter IV (`"The Betrayal collapses"`) and Chapter V (`infiltrated by the enemy`) with the German text, translate the untranslated German texts in `ATXT207` (`CHAPTER I. / "The Flight of the Hawk"`), `ATXT236` (`civilised core planet of the Trantal system`), and `ATXT254` (preview screen), use `Chairman` and `Val had made his decision` in `ATXT240`, and include `the unity of the Drullian people` in `ATXT255`.
+- BUGGY unit card (`ATXT221`): change `The RANGER, with its ground-to-ground missiles...` to `The BUGGY, with its ground-to-ground missiles...`.
 
-`ENG/ATXT000.LIB` changes only reports 018, 019, 031, 052, 071 and 095. The ASCR053 sound correction is shared by both languages. The corrections are all in `ENG/ATXT000.LIB` and install together.
+## German mission and unit text fixes
+
+The `GER` directory contains these corrections for the German language overlay:
+
+- BUGGY unit card (`GER/ATXT000.LIB`, report 221): change `Der RANGER hat die Möglichkeit, mit seinen Boden-Boden Raketen...` to `Der BUGGY hat die Möglichkeit, mit seinen Boden-Boden Raketen...`.
+- Unused stub entries (`GER/ATXT000.LIB`, reports 023 and 047): replace the stray header-only `#0000:0000{^FON1^COL0}` records with standard dummy placeholders matching `ENG/ATXT000.LIB`.
+- THE GEBEF-SEA (`GER/MISS035.TXT`, entry 26): fill the empty entry `#0026` with `VERSTECK`, matching entry `#0019` and English `HIDING-PLACE`.
+
+The ASCR053 sound correction in `ANI/ASCR000.LIB` is shared by both languages.
 
 ## Installation
 
 1. Close Battle Isle 2.
 2. Find the installed game's `ISLE2` directory — it contains `BATTLE2.EXE`.
-3. Back up `ISLE2/ANI/ASCR000.LIB`, `ISLE2/ANI/ABCK000.LIB`, `ISLE2/MIS/MISS021.DAT`, `ISLE2/ENG/ATXT000.LIB`, `ISLE2/ENG/MISS011.TXT` and `ISLE2/ENG/MISS012.TXT`, if present.
-4. Copy this package's `ANI`, `MIS` and `ENG` directories into `ISLE2`, merging the directories and replacing those files.
+3. Back up `ISLE2/ANI/ASCR000.LIB`, `ISLE2/ANI/ABCK000.LIB`, `ISLE2/MIS/MISS021.DAT`, `ISLE2/ENG/` and `ISLE2/GER/` (if using the German version).
+4. Copy this package's `ANI`, `MIS`, `ENG` (and `GER` if using the German version) directories into `ISLE2`, merging the directories and replacing those files.
 
 To install only one fix, copy only its files. Do not copy them to `SCENERY`: that folder has its own campaign and files with the same names. The patches belong in the installed game directory, not the CD image.
 
