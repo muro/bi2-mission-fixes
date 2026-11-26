@@ -55,6 +55,6 @@ The patch in `patches/` edits 2 bytes in the GOG `BATTLE2.EXE` (SHA-256 `b0b981e
 
 Back up `ISLE2/BATTLE2.EXE` first, then apply the patch with one of these options:
 
-1. **Browser patcher:** open [the browser patcher](https://muro.github.io/bi2-mission-fixes/patches/fast_gm_init.html) (or download `patches/fast_gm_init.html` and open it locally), drop `BATTLE2.EXE` onto the page, and save the patched file.
+1. **Browser patcher:** open [the browser patcher](https://aidistillery.dev/bi2/patch/) (or download `patches/fast_gm_init.html` and open it locally), drop `BATTLE2.EXE` onto the page, and save the patched file.
 2. **BPS patch:** download [`patches/fast_gm_init.bps`](https://raw.githubusercontent.com/muro/bi2-mission-fixes/main/patches/fast_gm_init.bps) and apply it to `BATTLE2.EXE` using [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/), Flips (Windows/Linux), or MultiPatch (macOS).
 3. **Manual hex edit:** check that bytes `0x7A18F..0x7A19A` are `59 59 B8 E8 03 50 9A 34 00 98 05 59`, and change `E8 03` at `0x7A192` to `0A 00`.
