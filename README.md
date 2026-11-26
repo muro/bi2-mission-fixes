@@ -23,7 +23,7 @@ The `ENG` directory contains these corrections:
 - GEGIDOS (`MISS002`, report 019): identify the centre of Skom as the headquarters of Titan-Net's 32nd Army and the units expected in the depots as armored trains.
 - WABODAE (`MISS003`, reports 024 and 031): match German report 024 ("We know the way to your home, Walter Haris") and correct "Bay of Maxis" to "Bay of Meltix" in report 031.
 - GEHAUWA (`MISS005`, report 039): correct the sender from "Intelligence Section, Hallwa:" to "Defence Council, Hallwa:".
-- OLARIBU (`MISS007`): correct facility 21 in `MISS007.TXT` from `ROCKETLAUNCHER-W.` to `ROCKET TANK-W.` (the factory builds STING rocket tanks).
+- OLARIBU (`MISS007`): correct facility 21 in `MISS007.TXT` from `ROCKETLAUNCHER-W.` to `STING FACTORY` (the factory builds STING rocket tanks).
 - FITORGE (`MISS008`, report 052 and `MISS008.TXT`): add Titan-Net’s HQ as the third capture objective, correct “will bombardment” to “will bombard”, and update facility 22 in `MISS008.TXT` from `TITAN-NET'S NORTHERN HQ` to `NE TITAN-NET HQ`.
 - WABIKDO (`MISS011`): translate the mission description (`5 ARMIES MEET IN BATTLE.`), mission title (`THE KAI PENINSULA`), and facility names 2–25 in `MISS011.TXT`, removing the 10 unused trailing entries from mission 12. Report 071 places the naval base “in the north-west of your sector of operations”.
 - GEEUSAT (`MISS012`): restore the English mission title and place names that were shipped in `MISS011.TXT`. Report 095 says “We are now preparing to attack Titan-Net's headquarters directly”, following the German version.
