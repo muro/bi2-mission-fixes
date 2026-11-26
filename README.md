@@ -46,3 +46,15 @@ The original mission contains a bug where Titan-Net reinforcements are announced
 - **YETUDWA (`MISS035.TXT`):** fill empty entry `#0026` with `VERSTECK`.
 
 The FITORGE typing-sound fix (`ASCR053` in `ANI/ASCR000.LIB`) applies to both languages.
+
+## Faster General MIDI startup
+
+Starting Battle Isle 2 with the `GM` parameter plays `INI-GM.XMI` (a short setup file with no notes) and then waits 1,000 timer ticks (about 14 seconds) on `INIT GENERAL MIDI...`, even though the setup finishes in under 10 milliseconds.
+
+The patch in `patches/` edits 2 bytes in the GOG `BATTLE2.EXE` (SHA-256 `b0b981e6a5f03541f5c74a01903d64204a7f53b62dd89e6b6edc84b6e5a0d66d`, with the antipiracy fix) so it waits 10 ticks (about 0.14 seconds) instead. General MIDI pitch-bend setup still runs as normal. The `patches/` folder is excluded from the main ZIP so you can keep extracting that ZIP straight into `ISLE2`.
+
+Back up `ISLE2/BATTLE2.EXE` first, then apply the patch with one of these options:
+
+1. **Browser patcher:** open [the browser patcher](https://muro.github.io/bi2-mission-fixes/patches/fast_gm_init.html) (or download `patches/fast_gm_init.html` and open it locally), drop `BATTLE2.EXE` onto the page, and save the patched file.
+2. **BPS patch:** download [`patches/fast_gm_init.bps`](https://raw.githubusercontent.com/muro/bi2-mission-fixes/main/patches/fast_gm_init.bps) and apply it to `BATTLE2.EXE` using [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/), Flips (Windows/Linux), or MultiPatch (macOS).
+3. **Manual hex edit:** check that bytes `0x7A18F..0x7A19A` are `59 59 B8 E8 03 50 9A 34 00 98 05 59`, and change `E8 03` at `0x7A192` to `0A 00`.
