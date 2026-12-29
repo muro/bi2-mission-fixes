@@ -1,6 +1,6 @@
 # Battle Isle 2 mission fixes
 
-This package fixes campaign animations, reinforcements, and English and German mission and unit texts.
+This package fixes campaign animations, reinforcements, and English and German mission and unit texts. It also adds one new transmission to WABODAE.
 
 [Download the latest package (ZIP)](https://github.com/muro/bi2-mission-fixes/archive/refs/heads/main.zip)
 
@@ -9,12 +9,18 @@ This package fixes campaign animations, reinforcements, and English and German m
 1. [Download and unpack the latest ZIP](https://github.com/muro/bi2-mission-fixes/archive/refs/heads/main.zip).
 2. Close Battle Isle 2.
 3. Find the installed game's `ISLE2` directory — it contains `BATTLE2.EXE`.
-4. Back up `ISLE2/ANI/ASCR000.LIB`, `ISLE2/ANI/ABCK000.LIB`, `ISLE2/MIS/MISS021.DAT`, `ISLE2/ENG/` and `ISLE2/GER/` (if using the German version).
+4. Back up `ISLE2/ANI/ASCR000.LIB`, `ISLE2/ANI/ABCK000.LIB`, `ISLE2/MIS/MISS003.DAT`, `ISLE2/MIS/MISS021.DAT`, `ISLE2/ENG/` and `ISLE2/GER/` (if using the German version).
 5. Copy the unpacked `ANI`, `MIS`, `ENG` (and `GER` if using the German version) directories into `ISLE2`, merging the directories and replacing those files.
 
 To install only one fix, copy only its files. Do not copy them to `SCENERY`: that folder has its own campaign and files with the same names. The patches belong in the installed game directory, not the CD image.
 
-**Start ULUARGE again after installing its fix.** Existing saves contain their own scheduled-event queue and terrain indices; replacing the mission file does not update them.
+**Restart WABODAE or ULUARGE after installing its patch.** Existing saves keep their own scheduled events and terrain.
+
+## WABODAE transmission
+
+At the start of turn 17, Kel Gon Garin tells the Drullian leader that his own troops will drive out Titan-Net. This new dialogue explains a change already in the original mission. It leaves unit orders, alliances and combat timing unchanged.
+
+The report uses Kel's original portrait and has English and German text. Install `MIS/MISS003.DAT` together with the updated `ANI/ASCR000.LIB` and your language's `ATXT000.LIB`. Keep both `ANI` files together for the KAIMAWA animation. To keep the original WABODAE dialogue while using the other fixes, leave out `MIS/MISS003.DAT`.
 
 ## KAIMAWA animation
 
